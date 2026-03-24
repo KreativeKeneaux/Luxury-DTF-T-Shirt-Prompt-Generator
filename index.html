@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury DTF T-Shirt Prompt Generator</title>
+  <style>
+    :root {
+      --bg1: #120014;
+      --bg2: #220022;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #fff4fb;
+      --muted: #e9cce0;
+      --pink: #ff4fb3;
+      --hotpink: #ff1493;
+      --gold: #ffd166;
+      --lavender: #d8b4fe;
+      --shadow: 0 12px 35px rgba(0,0,0,0.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,79,179,0.23), transparent 30%),
+        radial-gradient(circle at top right, rgba(216,180,254,0.18), transparent 28%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      padding: 22px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+      padding: 26px 20px;
+      background: linear-gradient(135deg, rgba(255,79,179,0.14), rgba(255,209,102,0.08));
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.1;
+      background: linear-gradient(90deg, #fff, #ff9ad5, #ffd166);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .panel h2 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .section-title {
+      margin: 16px 0 10px;
+      font-size: 0.95rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: #ffdff2;
+      font-weight: 600;
+    }
+
+    select, textarea, input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      outline: none;
+      font-size: 0.95rem;
+    }
+
+    select option {
+      color: #111;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .primary {
+      background: linear-gradient(90deg, var(--pink), var(--hotpink));
+      color: white;
+      box-shadow: 0 8px 20px rgba(255,20,147,0.35);
+    }
+
+    .secondary {
+      background: rgba(255,255,255,0.11);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .gold {
+      background: linear-gradient(90deg, #ffd166, #ffb703);
+      color: #2c1500;
+      box-shadow: 0 8px 20px rgba(255,209,102,0.28);
+    }
+
+    button:hover {
+      transform: translateY(-1px) scale(1.01);
+    }
+
+    .preview-box {
+      padding: 16px;
+      border-radius: 18px;
+      min-height: 180px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.1);
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: #fff7fc;
+    }
+
+    .small-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #f7cfe7;
+      line-height: 1.5;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #ffe8f5;
+    }
+
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Luxury DTF T-Shirt Prompt Generator</h1>
+      <p>Create original, high-selling, trademark-safe AI prompts for kids and adult t-shirt designs with slogans, image concepts, and premium DTF-ready styling.</p>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Design Builder</h2>
+
+        <div class="section-title">Core Setup</div>
+        <div class="controls">
+          <div>
+            <label for="audience">Audience</label>
+            <select id="audience">
+              <option>Kids</option>
+              <option>Adults</option>
+              <option>Teens</option>
+              <option>Family Matching</option>
+              <option>Unisex</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Urban Cartoon Characters</option>
+              <option>Funny Slogans</option>
+              <option>Birthday Shirts</option>
+              <option>Cute Animals</option>
+              <option>Streetwear Graphics</option>
+              <option>Mom Life</option>
+              <option>Dad Humor</option>
+              <option>Faith Based</option>
+              <option>School / Teacher</option>
+              <option>Vacation / Family Trip</option>
+              <option>Boss / Hustle</option>
+              <option>Adult Humor</option>
+              <option>Beauty / Fashion Diva</option>
+              <option>Sports Energy</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="designType">Design Type</label>
+            <select id="designType">
+              <option>Character + Slogan</option>
+              <option>Character Only</option>
+              <option>Typography Only</option>
+              <option>Badge / Emblem Style</option>
+              <option>Vintage Graphic</option>
+              <option>Poster Style Layout</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="theme">Theme</label>
+            <select id="theme">
+              <option>Luxury Streetwear</option>
+              <option>Cute Playful</option>
+              <option>Bold Funny</option>
+              <option>Birthday Party</option>
+              <option>Faith & Inspiration</option>
+              <option>Retro Pop</option>
+              <option>Urban Cool</option>
+              <option>Soft Feminine</option>
+              <option>Gritty Vintage</option>
+              <option>High Energy Sports</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">Character / Graphic Details</div>
+        <div class="controls">
+          <div>
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option>Stylized original cartoon kid</option>
+              <option>Stylized original cartoon girl</option>
+              <option>Stylized original cartoon boy</option>
+              <option>Original cool teddy bear</option>
+              <option>Original sneaker-wearing dinosaur</option>
+              <option>Original hip-hop bunny</option>
+              <option>Original gamer panda</option>
+              <option>Original fashion diva character</option>
+              <option>Original boss lady character</option>
+              <option>Original dad character</option>
+              <option>Original mom character</option>
+              <option>Original faith-inspired dove and crown graphic</option>
+              <option>Original varsity mascot-inspired character</option>
+              <option>Original retro smiley-inspired face</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="pose">Pose / Action</label>
+            <select id="pose">
+              <option>Standing confidently</option>
+              <option>Arms crossed</option>
+              <option>Dancing with attitude</option>
+              <option>Throwing a peace sign</option>
+              <option>Walking forward</option>
+              <option>Jumping excitedly</option>
+              <option>Sitting in a cool pose</option>
+              <option>Holding accessories proudly</option>
+              <option>Centered iconic portrait pose</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="outfit">Outfit / Styling</label>
+            <select id="outfit">
+              <option>Oversized hoodie and sneakers</option>
+              <option>Streetwear tracksuit</option>
+              <option>Denim jacket and graphic tee</option>
+              <option>Birthday crown and festive outfit</option>
+              <option>Luxury casual fashion set</option>
+              <option>Sports jersey and shorts</option>
+              <option>Varsity jacket and kicks</option>
+              <option>Trendy feminine set with accessories</option>
+              <option>None</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="accessories">Accessories</label>
+            <select id="accessories">
+              <option>Gold chain, shades, and sneakers</option>
+              <option>Balloons and confetti</option>
+              <option>Headphones and game controller</option>
+              <option>Backpack and school supplies</option>
+              <option>Sparkles and stars</option>
+              <option>Crown and money-inspired symbols</option>
+              <option>Crosses and light rays</option>
+              <option>Skateboard and stickers</option>
+              <option>None</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">Typography / Slogan</div>
+        <div class="controls">
+          <div>
+            <label for="sloganStyle">Slogan Style</label>
+            <select id="sloganStyle">
+              <option>Funny</option>
+              <option>Bossy</option>
+              <option>Cute</option>
+              <option>Faith Filled</option>
+              <option>Sassy</option>
+              <option>Motivational</option>
+              <option>Birthday</option>
+              <option>Streetwear</option>
+              <option>Mom Life</option>
+              <option>Dad Joke</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fontStyle">Typography Style</label>
+            <select id="fontStyle">
+              <option>Bold streetwear lettering</option>
+              <option>Bubble cartoon lettering</option>
+              <option>Retro varsity text</option>
+              <option>Luxury script with bold support text</option>
+              <option>Chunky playful text</option>
+              <option>Distressed vintage type</option>
+              <option>Clean modern stacked text</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="customSlogan">Custom Slogan (optional)</label>
+            <input id="customSlogan" type="text" placeholder="Example: Tiny Boss Energy" />
+          </div>
+        </div>
+
+        <div class="section-title">Color / Print Style</div>
+        <div class="controls">
+          <div>
+            <label for="palette">Color Palette</label>
+            <select id="palette">
+              <option>Bright candy colors</option>
+              <option>Pink and gold luxury</option>
+              <option>Black and gold premium</option>
+              <option>Red, black, and white bold</option>
+              <option>Blue and silver cool tones</option>
+              <option>Pastel playful palette</option>
+              <option>Earth tones vintage</option>
+              <option>Neon pop colors</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="printStyle">Print Style</label>
+            <select id="printStyle">
+              <option>DTF-ready clean transparent background</option>
+              <option>DTF-ready bold isolated design</option>
+              <option>Sticker-style cutout graphic</option>
+              <option>Clean vector-inspired illustration</option>
+              <option>High-detail cartoon render</option>
+              <option>Vintage distressed t-shirt art</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="composition">Composition</label>
+            <select id="composition">
+              <option>Centered chest graphic</option>
+              <option>Large front print</option>
+              <option>Stacked vertical layout</option>
+              <option>Badge-style emblem layout</option>
+              <option>Character on top with slogan below</option>
+              <option>Text dominant with small character accent</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="background">Background</label>
+            <select id="background">
+              <option>Transparent background</option>
+              <option>No background, isolated graphic only</option>
+              <option>Clean outline cutout effect</option>
+              <option>Minimal graphic accents only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">Extra Notes</div>
+        <div class="controls">
+          <div class="full">
+            <label for="extras">Extra Creative Direction</label>
+            <textarea id="extras" placeholder="Example: make it look premium, bold, funny, kid-friendly, high contrast, and made to stand out on black and white shirts"></textarea>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" onclick="generatePrompt()">Generate Prompt</button>
+          <button class="gold" onclick="randomizeAll()">🎲 Randomize</button>
+          <button class="secondary" onclick="copyPrompt()">📋 Copy Prompt</button>
+          <button class="secondary" onclick="clearAll()">Reset</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Generated Output</h2>
+        <div id="output" class="preview-box">Your finished t-shirt design prompt will appear here.</div>
+
+        <div class="section-title">Suggested Auto Slogan</div>
+        <div id="autoSlogan" class="preview-box" style="min-height:80px;">A matching slogan will appear here.</div>
+
+        <div class="section-title">Best Seller Notes</div>
+        <div class="pill-row">
+          <div class="pill">Original character only</div>
+          <div class="pill">No famous cartoon names</div>
+          <div class="pill">No sports team logos</div>
+          <div class="pill">No celebrity likeness</div>
+          <div class="pill">Short slogans sell fast</div>
+          <div class="pill">High contrast prints pop more</div>
+        </div>
+
+        <p class="small-note">
+          This generator is built to help you create <strong>inspired but original</strong> t-shirt concepts that can be highly sellable without copying protected characters, logos, brand mascots, or trademarked phrases.
+        </p>
+
+        <div class="footer">
+          Premium DTF Prompt Generator • Originality-first • Made for high-converting t-shirt ideas
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sloganBank = {
+      "Funny": [
+        "Tiny But Loud",
+        "Snack CEO",
+        "Running on Chaos",
+        "Probably Late",
+        "Zero Patience Club",
+        "Cute But Complicated"
+      ],
+      "Bossy": [
+        "Little Boss Energy",
+        "Built Different",
+        "Young CEO",
+        "Boss Moves Only",
+        "Main Character Energy",
+        "Too Fresh to Fold"
+      ],
+      "Cute": [
+        "Cutie With Attitude",
+        "Sweet Little Star",
+        "Smiles and Sparkles",
+        "Too Cute to Quit",
+        "Tiny Trendsetter",
+        "Sunshine Energy"
+      ],
+      "Faith Filled": [
+        "Blessed Beyond Measure",
+        "Faith Over Fear",
+        "God Got Me",
+        "Grace Wins",
+        "Covered in Favor",
+        "Prayed Up Always"
+      ],
+      "Sassy": [
+        "A Little Extra",
+        "Not Everyone Can Handle This",
+        "Sweet With Edge",
+        "Cute Enough to Get Away With It",
+        "Warning: Big Personality",
+        "Serving Looks Daily"
+      ],
+      "Motivational": [
+        "Dream Big Move Quiet",
+        "Stay Solid",
+        "Built to Shine",
+        "Never Basic",
+        "Rise and Go",
+        "Made for More"
+      ],
+      "Birthday": [
+        "Birthday Star Loading",
+        "Level Unlocked",
+        "Birthday Energy",
+        "Party Mode Activated",
+        "Made to Celebrate",
+        "Official Cake Squad"
+      ],
+      "Streetwear": [
+        "Street Star",
+        "Too Fly",
+        "Fresh All Day",
+        "Born to Stand Out",
+        "Certified Cool",
+        "No Basic Vibes"
+      ],
+      "Mom Life": [
+        "Mom Mode Activated",
+        "Coffee Chaos Repeat",
+        "Raising Legends",
+        "Mama Energy",
+        "Tired but Iconic",
+        "Blessed Mama Club"
+      ],
+      "Dad Joke": [
+        "Dad Level Expert",
+        "Grill Master Energy",
+        "Powered by Naps",
+        "Classic Dad Moves",
+        "Weekend Legend",
+        "Cool Dad Department"
+      ]
+    };
+
+    const selects = [
+      "audience","category","designType","theme","subject","pose","outfit","accessories",
+      "sloganStyle","fontStyle","palette","printStyle","composition","background"
+    ];
+
+    function getValue(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function randomFrom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function setRandomSelect(id) {
+      const select = document.getElementById(id);
+      const index = Math.floor(Math.random() * select.options.length);
+      select.selectedIndex = index;
+    }
+
+    function getSuggestedSlogan() {
+      const custom = getValue("customSlogan");
+      const style = getValue("sloganStyle");
+      if (custom) return custom;
+      return randomFrom(sloganBank[style] || ["Original Style Statement"]);
+    }
+
+    function generatePrompt() {
+      const audience = getValue("audience");
+      const category = getValue("category");
+      const designType = getValue("designType");
+      const theme = getValue("theme");
+      const subject = getValue("subject");
+      const pose = getValue("pose");
+      const outfit = getValue("outfit");
+      const accessories = getValue("accessories");
+      const sloganStyle = getValue("sloganStyle");
+      const fontStyle = getValue("fontStyle");
+      const palette = getValue("palette");
+      const printStyle = getValue("printStyle");
+      const composition = getValue("composition");
+      const background = getValue("background");
+      const extras = getValue("extras");
+      const slogan = getSuggestedSlogan();
+
+      document.getElementById("autoSlogan").textContent = slogan;
+
+      const prompt = `Create an original, high-selling ${audience.toLowerCase()} t-shirt design for DTF printing in the ${category.toLowerCase()} niche. The design type should be ${designType.toLowerCase()} with a ${theme.toLowerCase()} aesthetic.
+
+Main visual: ${subject.toLowerCase()}, ${pose.toLowerCase()}, styled with ${outfit.toLowerCase()}, including ${accessories.toLowerCase()}.
+
+Typography: include the slogan "${slogan}" using ${fontStyle.toLowerCase()}. The slogan should feel ${sloganStyle.toLowerCase()}, eye-catching, and highly sellable for apparel.
+
+Art direction: use ${palette.toLowerCase()}, with ${composition.toLowerCase()}, and a ${printStyle.toLowerCase()} finish. Use ${background.toLowerCase()}. Make the image clean, sharp, premium, bold, and optimized for t-shirt transfer printing. The design should have strong visual separation, crisp edges, and look excellent on apparel mockups.
+
+Important originality rules: do not reference or copy any trademarked cartoon, movie character, sports logo, celebrity likeness, protected mascot, or brand-owned visual identity. Keep everything fully original, commercially inspired, unique, and fresh.
+
+Selling strategy: make it feel trendy, scroll-stopping, easy to understand at a glance, and strong enough to appeal in online marketplaces and social-media-driven t-shirt shops.
+
+Additional notes: ${extras || "keep it premium, original, bold, and very effective for sales."}`;
+
+      document.getElementById("output").textContent = prompt;
+    }
+
+    function randomizeAll() {
+      selects.forEach(setRandomSelect);
+
+      const extraIdeas = [
+        "make it pop on black, white, and pink shirts",
+        "add premium contrast and strong kid-friendly appeal",
+        "keep it very trendy and boutique style",
+        "make it suitable for viral social media shirt listings",
+        "use bold shapes and minimal clutter",
+        "make it look polished, commercial, and easy to print",
+        "push originality and avoid anything too similar to existing characters",
+        "make it especially strong for Etsy, TikTok Shop, and local custom orders"
+      ];
+
+      document.getElementById("customSlogan").value = "";
+      document.getElementById("extras").value = randomFrom(extraIdeas);
+      generatePrompt();
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("output").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Prompt copied!");
+      }).catch(() => {
+        alert("Could not copy automatically. Please copy manually.");
+      });
+    }
+
+    function clearAll() {
+      document.getElementById("customSlogan").value = "";
+      document.getElementById("extras").value = "";
+      document.getElementById("output").textContent = "Your finished t-shirt design prompt will appear here.";
+      document.getElementById("autoSlogan").textContent = "A matching slogan will appear here.";
+      selects.forEach(id => {
+        document.getElementById(id).selectedIndex = 0;
+      });
+    }
+
+    generatePrompt();
+  </script>
+</body>
+</html>
